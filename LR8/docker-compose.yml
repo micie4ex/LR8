@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:14.1-alpine
+    container_name: lab8-db
+    environment:
+      POSTGRES_DB: lab8
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  project1:
+    build:
+      context: ./project1
+    container_name: lab8-project1
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8010:8000"
+    depends_on:
+      - db
+
+  project2:
+    build:
+      context: ./project2
+    container_name: lab8-project2
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8020:8000"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
